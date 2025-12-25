@@ -1,0 +1,834 @@
+# ADVANCED HTML & CSS: COMPLETE MASTERY COURSE
+## Deep Learning Path - Professional-Level Skills
+
+**Your Goal:** Master advanced HTML & CSS at a level that makes you a frontend expert
+**Duration:** 4-6 weeks of intensive study
+**Outcome:** Solid CSS fundamentals, professional design skills, job-ready knowledge
+
+---
+
+## PART 1: ADVANCED HTML (Week 1)
+
+### 1.1 SEMANTIC HTML DEEP DIVE
+
+**What is Semantic HTML?**
+Semantic HTML means using the RIGHT HTML tags for content meaning, not just layout.
+
+**Bad (Non-semantic):**
+```html
+<div class="header">
+  <div class="navigation">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+  </div>
+  <h1>Welcome</h1>
+</div>
+
+<div class="main-content">
+  <div class="article">
+    <h2>Article Title</h2>
+    <p>Content...</p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2025</p>
+</div>
+```
+
+**Good (Semantic):**
+```html
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+  </nav>
+  <h1>Welcome</h1>
+</header>
+
+<main>
+  <article>
+    <h2>Article Title</h2>
+    <p>Content...</p>
+  </article>
+</main>
+
+<footer>
+  <p>© 2025</p>
+</footer>
+```
+
+**Why Semantic HTML Matters:**
+
+1. **SEO (Search Engine Optimization)**
+   - Google understands `<article>` = article content
+   - Google understands `<nav>` = navigation
+   - Better search ranking
+
+2. **Accessibility**
+   - Screen readers understand structure
+   - Users with disabilities can navigate better
+   - Keyboard navigation works properly
+
+3. **Maintainability**
+   - Code is self-documenting
+   - Other developers understand instantly
+   - Easier to modify later
+
+**Key Semantic Tags:**
+
+```
+<header>    Navigation, logo, hero (top of page)
+<nav>       Navigation links (inside or outside header)
+<main>      Main content (ONE per page)
+<article>   Self-contained content (news article, blog post)
+<section>   Grouped content with a theme
+<aside>     Sidebar, related content
+<footer>    Bottom of page (copyright, links)
+<strong>    Important text
+<em>        Emphasized text
+<mark>      Highlighted text
+<time>      Time/date
+<figure>    Image with caption
+<figcaption> Caption for figure
+```
+
+---
+
+### 1.2 FORM ELEMENTS & ATTRIBUTES (Advanced)
+
+**HTML5 Input Types:**
+
+```html
+<form>
+  <!-- Text Inputs -->
+  <input type="text" placeholder="Regular text">
+  <input type="email" placeholder="Email validation">
+  <input type="password" placeholder="Hidden characters">
+  <input type="url" placeholder="URL validation">
+  <input type="tel" placeholder="Telephone">
+
+  <!-- Number & Range -->
+  <input type="number" min="0" max="100" step="5">
+  <input type="range" min="0" max="100">
+
+  <!-- Date & Time -->
+  <input type="date">
+  <input type="time">
+  <input type="datetime-local">
+  <input type="month">
+  <input type="week">
+
+  <!-- Color & File -->
+  <input type="color">
+  <input type="file" multiple accept=".jpg,.png">
+
+  <!-- Selection -->
+  <input type="checkbox" id="agree">
+  <label for="agree">I agree</label>
+
+  <input type="radio" name="choice" value="yes">
+  <input type="radio" name="choice" value="no">
+
+  <!-- Search -->
+  <input type="search" placeholder="Search...">
+
+  <!-- Textarea -->
+  <textarea rows="5" cols="30"></textarea>
+
+  <!-- Select Dropdown -->
+  <select>
+    <option value="">Select option</option>
+    <option value="1">Option 1</option>
+  </select>
+
+  <!-- Submit -->
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>
+```
+
+**Form Attributes:**
+
+```html
+<form action="/submit" method="POST">
+  <input type="email" required>
+  <input type="password" minlength="8" maxlength="20">
+  <input type="text" pattern="[A-Z]{3}">
+  <input type="text" value="Default value">
+  <input type="text" placeholder="Hint text" disabled>
+  <input type="text" autocomplete="email">
+  <input type="text" autofocus>
+
+  <label for="name">Full Name:</label>
+  <input id="name" type="text">
+</form>
+```
+
+---
+
+### 1.3 ACCESSIBILITY (a11y)
+
+**Key Accessibility Rules:**
+
+```html
+<!-- 1. ALT text for images -->
+<img src="cat.jpg" alt="Orange cat sleeping on a bed">
+
+<!-- 2. Heading Hierarchy -->
+<h1>Main Page Title (ONE per page)</h1>
+  <h2>Section Title</h2>
+    <h3>Subsection</h3>
+
+<!-- 3. Color Contrast -->
+<!-- Good: Black (#000000) on white (#FFFFFF) = 21:1 ✓ -->
+<!-- Bad: Gray (#888888) on white = 4.3:1 ✗ -->
+
+<!-- 4. Keyboard Navigation -->
+<button>Clickable</button>       <!-- Accessible -->
+<a href="#">Link</a>             <!-- Accessible -->
+<input type="text">              <!-- Accessible -->
+
+<!-- 5. ARIA (for screen readers) -->
+<button aria-label="Close menu">✕</button>
+<nav aria-label="Main navigation">Navigation</nav>
+
+<!-- 6. Connect labels to inputs -->
+<label for="email">Email:</label>
+<input id="email" type="email">
+
+<!-- 7. Lists for grouped content -->
+<ul>
+  <li>Item 1</li>
+  <li>Item 2</li>
+</ul>
+
+<!-- 8. Semantic landmarks -->
+<header>...</header>
+<nav>...</nav>
+<main>...</main>
+<aside>...</aside>
+<footer>...</footer>
+```
+
+---
+
+## PART 2: ADVANCED CSS (Weeks 2-5)
+
+### 2.1 CSS SELECTORS (Advanced)
+
+**Basic Selectors:**
+```css
+p { }                    /* Element */
+.button { }              /* Class */
+#header { }              /* ID */
+input[type="email"] { }  /* Attribute */
+```
+
+**Combinators:**
+
+```css
+article p { }      /* Descendant */
+article > p { }    /* Child */
+h2 + p { }         /* Adjacent sibling */
+h2 ~ p { }         /* General sibling */
+```
+
+**Pseudo-Classes (State):**
+
+```css
+a:link { }          /* Unvisited */
+a:visited { }       /* Visited */
+a:hover { }         /* Mouse over */
+a:active { }        /* Click down */
+a:focus { }         /* Keyboard focus */
+
+input:checked { }   /* Checked */
+input:disabled { }  /* Disabled */
+input:valid { }     /* Valid */
+input:invalid { }   /* Invalid */
+
+li:first-child { }  /* First */
+li:last-child { }   /* Last */
+li:nth-child(2) { } /* 2nd */
+li:nth-child(2n) { }/* Even */
+```
+
+**Pseudo-Elements (Content):**
+
+```css
+p::before {
+  content: "→ ";
+}
+
+p::after {
+  content: " ←";
+}
+
+p::first-letter {
+  font-size: 2em;
+}
+
+p::first-line {
+  text-transform: uppercase;
+}
+
+::selection {
+  background: yellow;
+  color: black;
+}
+
+input::placeholder {
+  color: gray;
+}
+```
+
+---
+
+### 2.2 CSS BOX MODEL (Deep Understanding)
+
+**The Box Model:**
+
+```
+┌─────────────────────────────────────┐
+│          margin (outside)           │
+│  ┌─────────────────────────────┐   │
+│  │   border (frame)            │   │
+│  │  ┌─────────────────────┐   │   │
+│  │  │  padding (cushion)  │   │   │
+│  │  │  ┌───────────────┐  │   │   │
+│  │  │  │  content      │  │   │   │
+│  │  │  └───────────────┘  │   │   │
+│  │  └─────────────────────┘   │   │
+│  └─────────────────────────────┘   │
+└─────────────────────────────────────┘
+```
+
+**Box Model CSS:**
+
+```css
+div {
+  width: 200px;
+  height: 100px;
+
+  padding: 20px;
+  border: 2px solid black;
+  margin: 20px;
+}
+
+/* IMPORTANT: Always use this! */
+* {
+  box-sizing: border-box;
+}
+```
+
+**Margin Collapsing (Important!):**
+
+```css
+.parent {
+  margin-bottom: 20px;
+}
+
+.child {
+  margin-top: 30px;
+}
+/* Distance = 30px (NOT 50px!) - larger margin wins */
+```
+
+---
+
+### 2.3 FLEXBOX MASTERY
+
+**Flex Container (Parent):**
+
+```css
+.container {
+  display: flex;
+  
+  /* Direction */
+  flex-direction: row;        /* left → right */
+  flex-direction: column;     /* top → bottom */
+
+  /* Wrap items */
+  flex-wrap: nowrap;  /* Single line */
+  flex-wrap: wrap;    /* Multiple lines */
+
+  /* Horizontal alignment */
+  justify-content: flex-start;
+  justify-content: center;
+  justify-content: space-between;
+
+  /* Vertical alignment */
+  align-items: flex-start;
+  align-items: center;
+  align-items: stretch;
+
+  /* Multiple lines alignment */
+  align-content: flex-start;
+  align-content: center;
+
+  /* Space between items */
+  gap: 20px;
+}
+```
+
+**Flex Items (Children):**
+
+```css
+.item {
+  flex-grow: 1;    /* Grow to fill space */
+  flex-shrink: 0;  /* Don't shrink */
+  flex-basis: auto; /* Starting size */
+
+  /* Shorthand */
+  flex: 1;
+
+  /* Individual alignment */
+  align-self: center;
+
+  /* Ordering */
+  order: 0;
+}
+```
+
+**Flexbox Examples:**
+
+```html
+<style>
+  /* Navigation bar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Equal-width columns */
+  .grid {
+    display: flex;
+    gap: 20px;
+  }
+
+  .grid .column {
+    flex: 1;
+  }
+
+  /* Center content (Holy Grail) */
+  .hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* Card with footer at bottom */
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card .content {
+    flex: 1;
+  }
+</style>
+
+<nav class="navbar">
+  <div class="logo">Logo</div>
+  <div class="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+  </div>
+  <button class="cta">Sign Up</button>
+</nav>
+
+<div class="grid">
+  <div class="column">Column 1</div>
+  <div class="column">Column 2</div>
+  <div class="column">Column 3</div>
+</div>
+
+<section class="hero">
+  <h1>Welcome</h1>
+</section>
+
+<div class="card">
+  <div class="content">Content...</div>
+  <div class="footer">Footer</div>
+</div>
+```
+
+---
+
+### 2.4 CSS GRID MASTERY
+
+**Grid Container:**
+
+```css
+.grid {
+  display: grid;
+
+  /* Define columns */
+  grid-template-columns: 200px 300px 100px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  /* Define rows */
+  grid-template-rows: 100px 200px 100px;
+  grid-auto-rows: minmax(100px, auto);
+
+  /* Gaps */
+  gap: 20px;
+
+  /* Alignment */
+  justify-items: center;
+  align-items: center;
+
+  /* Content alignment */
+  justify-content: center;
+  align-content: center;
+}
+```
+
+**Grid Items:**
+
+```css
+.item {
+  /* Span columns */
+  grid-column: 1 / 3;
+  grid-column: 1 / span 2;
+
+  /* Span rows */
+  grid-row: 1 / 3;
+
+  /* Individual alignment */
+  justify-self: center;
+  align-self: center;
+
+  /* Ordering */
+  order: 0;
+}
+```
+
+**Grid Template Areas:**
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr auto;
+
+  grid-template-areas:
+    "header header header"
+    "sidebar main ads"
+    "footer footer footer";
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.ads { grid-area: ads; }
+.footer { grid-area: footer; }
+```
+
+**Grid Examples:**
+
+```html
+<style>
+  /* Responsive photo gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  /* Magazine layout */
+  .magazine {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+  }
+
+  .magazine-header {
+    grid-column: 1 / -1;
+  }
+
+  /* Dashboard grid */
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .dashboard-card.large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* App layout with template areas */
+  .app {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 60px 1fr 60px;
+    height: 100vh;
+
+    grid-template-areas:
+      "navbar navbar"
+      "sidebar main"
+      "footer footer";
+  }
+
+  .app-navbar { grid-area: navbar; }
+  .app-sidebar { grid-area: sidebar; }
+  .app-main { grid-area: main; }
+  .app-footer { grid-area: footer; }
+</style>
+
+<div class="gallery">
+  <img src="1.jpg" alt="">
+  <img src="2.jpg" alt="">
+  <img src="3.jpg" alt="">
+</div>
+
+<div class="dashboard">
+  <div class="dashboard-card">Card 1</div>
+  <div class="dashboard-card">Card 2</div>
+  <div class="dashboard-card large">Large Card</div>
+</div>
+
+<div class="app">
+  <nav class="app-navbar">Navigation</nav>
+  <aside class="app-sidebar">Sidebar</aside>
+  <main class="app-main">Main content</main>
+  <footer class="app-footer">Footer</footer>
+</div>
+```
+
+---
+
+## PART 3: ADVANCED CSS CONCEPTS (Week 5)
+
+### 3.1 POSITIONING & STACKING CONTEXT
+
+**Position Property:**
+
+```css
+/* Static (default) */
+.box {
+  position: static;
+}
+
+/* Relative (relative to normal position) */
+.box {
+  position: relative;
+  top: 10px;
+  left: 20px;
+}
+
+/* Absolute (relative to parent) */
+.parent {
+  position: relative;
+}
+
+.child {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 200px;
+}
+
+/* Fixed (relative to viewport) */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Sticky (hybrid) */
+.sticky {
+  position: sticky;
+  top: 0;
+}
+```
+
+**Z-Index (Stacking):**
+
+```css
+.box {
+  position: relative;
+  z-index: 1;    /* Higher = on top */
+}
+
+.higher {
+  position: absolute;
+  z-index: 10;
+}
+```
+
+---
+
+### 3.2 TRANSFORMS & ANIMATIONS
+
+**CSS Transforms:**
+
+```css
+.box {
+  /* Translate (move) */
+  transform: translateX(50px);
+  transform: translateY(-20px);
+  transform: translate(50px, -20px);
+
+  /* Scale (resize) */
+  transform: scaleX(1.5);
+  transform: scaleY(0.8);
+  transform: scale(1.2);
+
+  /* Rotate */
+  transform: rotate(45deg);
+  transform: rotateX(45deg);
+  transform: rotateY(45deg);
+
+  /* Skew */
+  transform: skewX(20deg);
+  transform: skewY(10deg);
+
+  /* Multiple */
+  transform: translate(50px, 50px) rotate(45deg) scale(1.5);
+}
+```
+
+**Transitions:**
+
+```css
+.box {
+  background: blue;
+  transition: background 0.3s ease;
+}
+
+.box:hover {
+  background: red;
+}
+
+/* Timing functions */
+transition: all 0.3s linear;
+transition: all 0.3s ease;
+transition: all 0.3s ease-in;
+transition: all 0.3s ease-out;
+transition: all 0.3s ease-in-out;
+```
+
+**Animations (@keyframes):**
+
+```css
+@keyframes slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.box {
+  animation: slide-in 0.5s ease;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+```
+
+---
+
+## PRACTICE PROJECTS (Build 5 Projects)
+
+### Project 1: Professional Navigation Bar
+```
+Requirements:
+- Semantic HTML structure
+- Flexbox layout
+- Hover effects with transitions
+- Responsive design
+- Accessibility features
+```
+
+### Project 2: Responsive Card Grid
+```
+Requirements:
+- CSS Grid responsive layout
+- Card hover animations
+- Pseudo-elements for decoration
+- Box model mastery
+```
+
+### Project 3: Magazine Layout
+```
+Requirements:
+- CSS Grid template areas
+- Sticky elements
+- Complex positioning
+- Typography hierarchy
+```
+
+### Project 4: Form Design
+```
+Requirements:
+- All HTML5 input types
+- Custom form styling
+- Focus states
+- Pseudo-classes
+- Accessibility labels
+```
+
+### Project 5: Complete Landing Page
+```
+Requirements:
+- Combine ALL concepts
+- Flexbox + Grid
+- Animations & transitions
+- Responsive design
+- Semantic HTML
+- Accessibility
+```
+
+---
+
+## KEY TAKEAWAYS
+
+✅ **Semantic HTML** makes code meaningful and accessible
+✅ **Box model** (padding, margin, border) is fundamental
+✅ **Flexbox** is for 1D layouts (rows or columns)
+✅ **CSS Grid** is for 2D layouts (rows AND columns)
+✅ **Positioning** layers elements on top of each other
+✅ **Transforms** move, scale, rotate elements
+✅ **Transitions** animate property changes
+✅ **Animations** create complex motion with keyframes
+✅ **Accessibility** matters for all users
+✅ **Responsive design** works on all devices
+
+---
+
+## YOUR 6-WEEK LEARNING SCHEDULE
+
+**Week 1:** Advanced HTML (semantic, forms, accessibility)
+**Week 2:** CSS Selectors + Box Model
+**Week 3:** Flexbox Mastery + Transitions
+**Week 4:** CSS Grid + Advanced Layouts
+**Week 5:** Positioning + Transforms + Animations
+**Week 6:** Build 5 Complete Projects
+
+**Daily Commitment:** 3 hours learning + 2 hours practice
+
+---
+
+**NOW: Pick Project #1 (Navigation Bar) and build it!** 🚀
